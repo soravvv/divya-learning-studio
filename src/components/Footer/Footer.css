@@ -1,0 +1,11 @@
+/* Footer line sits 30px below the registration card. */
+
+.site-footer {
+  padding: 27px 0 30px;
+}
+
+.site-footer__text {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 18px;
+}

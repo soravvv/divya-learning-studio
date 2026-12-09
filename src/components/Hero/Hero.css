@@ -1,0 +1,127 @@
+/*
+ * Hero. Mobile/tablet: one column, image below the button (top at y418).
+ * Desktop (>= 1024px): text left, image right at 45% of the column with a
+ * 3:2 ratio; the section ends at y510, where the registration card starts.
+ * Vertical spacing is set so text lines land on the reference positions.
+ */
+
+.hero {
+  padding: 25px 0 0;
+}
+
+.hero__eyebrow {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 15px 0 0;
+  font-size: 36px;
+  line-height: 46px;
+  letter-spacing: 0.01em;
+}
+
+.hero__title-start,
+.hero__title-end {
+  display: block;
+}
+
+/* At 375px the second line is set at 30px so "digital confidence." fits. */
+.hero__title-end {
+  font-size: 30px;
+  line-height: 40px;
+}
+
+.hero__lead {
+  max-width: 255px;
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.hero__meta {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.hero__cta {
+  width: 164px;
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.hero__image {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 25px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+@media (width >= 30em) {
+  .hero__title-end {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .hero__lead {
+    margin-top: 16px;
+  }
+}
+
+@media (width >= 64em) {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45%;
+    align-items: start;
+    min-height: 404px;
+  }
+
+  .hero__title {
+    margin-top: 16px;
+    font-size: 44px;
+    line-height: 56px;
+  }
+
+  .hero__title-start,
+  .hero__title-end {
+    display: inline;
+  }
+
+  .hero__title-end {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .hero__title-last {
+    display: block;
+  }
+
+  .hero__lead {
+    max-width: 340px;
+    margin-top: 27px;
+    font-size: 19px;
+    line-height: 30px;
+  }
+
+  .hero__meta {
+    margin-top: 23px;
+  }
+
+  .hero__cta {
+    width: 180px;
+    margin-top: 23px;
+    font-size: 16px;
+  }
+
+  .hero__image {
+    max-width: none;
+    margin-top: 9px;
+  }
+}

@@ -1,0 +1,122 @@
+/* Header: 80px bar with a 1px divider at y80 spanning the content column. */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.site-header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 81px;
+  background-image: linear-gradient(var(--color-divider), var(--color-divider));
+  background-repeat: no-repeat;
+  background-position: var(--page-gutter) 100%;
+  background-size: calc(100% - 2 * var(--page-gutter)) 1px;
+  padding-bottom: 1px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: -1px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.brand__logo {
+  width: 36px;
+  height: 36px;
+}
+
+.brand__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Mobile "Menu" toggle; hidden from 1024px where links sit inline. */
+.menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--color-white);
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: var(--page-gutter);
+  left: var(--page-gutter);
+  padding: 8px 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-white);
+  box-shadow: 0 12px 24px rgb(24 58 50 / 12%);
+}
+
+.site-nav--open {
+  display: block;
+}
+
+.site-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width >= 64em) {
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Inline links: text ends 57px in from the column edge, as in the designs. */
+  .site-nav {
+    display: block;
+    position: static;
+    margin-right: 49px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 12px;
+  }
+
+  .site-nav__link {
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+}
